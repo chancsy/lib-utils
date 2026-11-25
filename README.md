@@ -71,6 +71,7 @@ utils/
 └── tools/                  # apps, not the core library: a UI plus its API each — run directly or import to orchestrate; need the [tools] extra (region_setup: [cv])
     ├── env_path_editor/        [UI: ipywidgets] (Windows) — view/check/edit the User and System PATH, with backup
     │   └── env_path_editor.py        # py:percent UI; API in __init__.py (e.g. update_user_path)
+    ├── idle_keepalive.py       [no extra packages] (Windows) — console script: asks an interval, then after each interval without input sends a zero-distance mouse move (resets the idle timer: Teams stays Available, no screen saver / idle lock; the cursor doesn't move). API: keep_alive(), idle_seconds(), nudge()
     ├── launcher.py             [UI: ipywidgets] — one button per tool folder with a tool.toml (name, entry, description); embedded by another project's tools_launcher.py
     ├── pdm_file_downloader/    [requires: pywin32, SolidWorks PDM client; UI: ipywidgets] (Windows) — search a PDM vault by item name, filter / sort, download copies; without the PDM client only a warning + "Show UI anyway"
     │   └── pdm_file_downloader.py    # py:percent UI, show_gui(**kwargs): vault, look_in, dest; API in __init__.py (pdm_missing, is_markup, download_files)
