@@ -46,28 +46,28 @@ utils/standalone/solidworks_pdm_utils.py  [needs: pythoncom, win32com]  L507-524
 utils/standalone/sql_utils.py  [needs: pandas, pyodbc]  L526-533  SQL
 utils/standalone/sqlite_utils.py  [stdlib]  L535-549  SQLite
 utils/standalone/ui_utils.py  [stdlib]  L551-559  UIUtils
-utils/standalone/widget_utils.py  [needs: IPython, ipywidgets]  L561-585  Widgets, MultiSelectMoveButtons, TabbedTextareaPanel, build_lib_demo_widget, WidgetStdout, FileBrowser
-utils/standalone/win_automation_utils.py  [needs: cv2, mss, numpy, pyautogui, pycaw, pygetwindow, pynput, win32gui]  L587-611  WindowSize, WindowPos, MousePos, WindowInfo, WindowManager, InputSimulator
-utils/standalone/win_service_utils.py  [needs: pywintypes, servicemanager, win32api, win32con, win32security, win32service, win32serviceutil]  L613-647  ServiceError, set_notify, ServiceInfo, host_exe, dll_dirs, check_password, … (+17)  - Windows services in Python (pywin32, Windows only): install / uninstall, start…
-utils/tools/env_path_editor/__init__.py  [stdlib]  L649-656  in_path, update_user_path, add_user_path, remove_user_path  - Env Path Editor - view, check and edit the Windows User / System PATH.
-utils/tools/env_path_editor/_winpath.py  [stdlib]  L658-679  Scope, PathWriteError, is_admin, expand, normalize, EntryCheck, … (+11)
-utils/tools/env_path_editor/env_path_editor.py  [needs: IPython]  L681-686  EnvPathEditorGUI, show_gui  - Env Path Editor View, check and edit the Windows **User** and **System** PATH…
-utils/tools/idle_keepalive.py  [stdlib]  L688-695  idle_seconds, nudge, keep_alive, main  - Idle keepalive: stop Windows counting the PC as idle (Teams stays Available, no…
-utils/tools/launcher.py  [needs: IPython]  L697-704  ToolSpec, discover_tools, show_gui  - Find the tools under utils/tools and launch them from one widget (embedded by…
-utils/tools/pdm_file_downloader/__init__.py  [stdlib]  L706-712  pdm_missing, is_markup, download_files  - PDM File Downloader - search a SolidWorks PDM vault by file name and download…
-utils/tools/pdm_file_downloader/pdm_file_downloader.py  [needs: IPython]  L714-719  PdmFileDownloaderGUI, show_gui  - PDM File Downloader Search a SolidWorks PDM vault by item name (several at…
-utils/tools/portable_apps_manager/_catalog.py  [stdlib]  L721-727  CatalogEntry, load_catalog, recipe, save_to_catalog
-utils/tools/portable_apps_manager/_config.py  [stdlib]  L729-747  AppSpec, AppsConfig
-utils/tools/portable_apps_manager/_http.py  [needs: requests, truststore]  L749-752  PrerequisiteError
-utils/tools/portable_apps_manager/_installer.py  [needs: requests]  L754-762  InstallError, Plan
-utils/tools/portable_apps_manager/_manifest.py  [stdlib]  L764-768  Manifest
-utils/tools/portable_apps_manager/_sources.py  [needs: requests]  L770-783  SourceError, parse_repo, match_assets, suggest_name, suggest_pattern, UrlProbe, … (+3)
-utils/tools/portable_apps_manager/_updater.py  [stdlib]  L785-793  ManifestWriteError, check, prepare, finish, untrack, folder_missing
-utils/tools/portable_apps_manager/portable_apps_manager.py  [needs: IPython]  L795-800  PortableAppsGUI, show_gui  - Portable Apps Manager Deploy, track, update and remove portable Windows apps…
-utils/tools/region_setup.py  [needs: PIL, cv2, numpy]  L802-806  RegionSetupTool
-utils/tools/task_scheduler/__init__.py  [stdlib]  L808-813  default_python, add_python_script  - Task Scheduler - add, list, enable / disable, run / stop and remove Windows…
-utils/tools/task_scheduler/_winsched.py  [needs: pythoncom, pywintypes, win32api, win32com]  L815-844  TaskSchedulerError, ask_password, needs_admin, set_notify, result_text, Trigger, … (+18)
-utils/tools/task_scheduler/task_scheduler.py  [needs: IPython]  L846-851  TaskSchedulerGUI, show_gui  - Task Scheduler List, add, enable / disable, run, stop and remove Windows…
+utils/standalone/widget_utils.py  [needs: IPython, ipywidgets]  L561-594  Widgets, MultiSelectMoveButtons, TabbedTextareaPanel, build_lib_demo_widget, LogPanel, WidgetStdout, … (+1)
+utils/standalone/win_automation_utils.py  [needs: cv2, mss, numpy, pyautogui, pycaw, pygetwindow, pynput, win32gui]  L596-620  WindowSize, WindowPos, MousePos, WindowInfo, WindowManager, InputSimulator
+utils/standalone/win_service_utils.py  [needs: pywintypes, servicemanager, win32api, win32con, win32security, win32service, win32serviceutil]  L622-656  ServiceError, set_notify, ServiceInfo, host_exe, dll_dirs, check_password, … (+17)  - Windows services in Python (pywin32, Windows only): install / uninstall, start…
+utils/tools/env_path_editor/__init__.py  [stdlib]  L658-665  in_path, update_user_path, add_user_path, remove_user_path  - Env Path Editor - view, check and edit the Windows User / System PATH.
+utils/tools/env_path_editor/_winpath.py  [stdlib]  L667-688  Scope, PathWriteError, is_admin, expand, normalize, EntryCheck, … (+11)
+utils/tools/env_path_editor/env_path_editor.py  [needs: IPython]  L690-695  EnvPathEditorGUI, show_gui  - Env Path Editor View, check and edit the Windows **User** and **System** PATH…
+utils/tools/idle_keepalive.py  [stdlib]  L697-704  idle_seconds, nudge, keep_alive, main  - Idle keepalive: stop Windows counting the PC as idle (Teams stays Available, no…
+utils/tools/launcher.py  [needs: IPython]  L706-713  ToolSpec, discover_tools, show_gui  - Find the tools under utils/tools and launch them from one widget (embedded by…
+utils/tools/pdm_file_downloader/__init__.py  [stdlib]  L715-721  pdm_missing, is_markup, download_files  - PDM File Downloader - search a SolidWorks PDM vault by file name and download…
+utils/tools/pdm_file_downloader/pdm_file_downloader.py  [needs: IPython]  L723-728  PdmFileDownloaderGUI, show_gui  - PDM File Downloader Search a SolidWorks PDM vault by item name (several at…
+utils/tools/portable_apps_manager/_catalog.py  [stdlib]  L730-736  CatalogEntry, load_catalog, recipe, save_to_catalog
+utils/tools/portable_apps_manager/_config.py  [stdlib]  L738-756  AppSpec, AppsConfig
+utils/tools/portable_apps_manager/_http.py  [needs: requests, truststore]  L758-761  PrerequisiteError
+utils/tools/portable_apps_manager/_installer.py  [needs: requests]  L763-771  InstallError, Plan
+utils/tools/portable_apps_manager/_manifest.py  [stdlib]  L773-777  Manifest
+utils/tools/portable_apps_manager/_sources.py  [needs: requests]  L779-792  SourceError, parse_repo, match_assets, suggest_name, suggest_pattern, UrlProbe, … (+3)
+utils/tools/portable_apps_manager/_updater.py  [stdlib]  L794-802  ManifestWriteError, check, prepare, finish, untrack, folder_missing
+utils/tools/portable_apps_manager/portable_apps_manager.py  [needs: IPython]  L804-809  PortableAppsGUI, show_gui  - Portable Apps Manager Deploy, track, update and remove portable Windows apps…
+utils/tools/region_setup.py  [needs: PIL, cv2, numpy]  L811-815  RegionSetupTool
+utils/tools/task_scheduler/__init__.py  [stdlib]  L817-822  default_python, add_python_script  - Task Scheduler - add, list, enable / disable, run / stop and remove Windows…
+utils/tools/task_scheduler/_winsched.py  [needs: pythoncom, pywintypes, win32api, win32com]  L824-853  TaskSchedulerError, ask_password, needs_admin, set_notify, result_text, Trigger, … (+18)
+utils/tools/task_scheduler/task_scheduler.py  [needs: IPython]  L855-860  TaskSchedulerGUI, show_gui  - Task Scheduler List, add, enable / disable, run, stop and remove Windows…
 ```
 
 ## utils/utilities.py  [stdlib]
@@ -575,13 +575,22 @@ L217    sort_select_R(sender)
 L219    clear_select_R(sender)
 L223  class TabbedTextareaPanel(w, tab_titles='Text', min_width='300px')  - A Tab widget containing one scrollable Textarea per tab.
 L337  build_lib_demo_widget(instance, lib_demo_params, extra_tabs=None, title=None, no_interface_wrap=True)  - Build a Jupyter widget GUI driven by a lib_demo_params list.
-L739  class WidgetStdout(output_widget)  - File-like stdout replacement that writes directly to an ipywidgets widget.
-L769    write(s)
-L777    flush()
-L780    isatty()
-L785  class FileBrowser(start=None, patterns=('*',), on_pick=None, home=None, home_label='Home', skip_dirs=SKIP_DIRS, show_hidden=False, rows=10, …)  - Pick a file by browsing folders, in plain ipywidgets (no extra package).
-L854    browse_to(folder)  - Show `folder`'s subfolders and matching files (ValueError if it isn't a folder or can't be read).
-L880    clear_selection()  - Forget the picked file and unselect the list (the folder stays).
+L764  class LogPanel(w=None, min_interval=0.15, max_lines=3000, height_lines=15)  - Terminal-like log for an ipywidgets UI: one scroll box, new lines appended at the bottom.
+L831    section(title)  - A header line for an action.
+L836    end()  - The action is finished: clears the progress line.
+L842    log(msg, color=None)
+L845    step(title)
+L850    line(text)  - Raw command output, indented.
+L854    progress(text)
+L859    step_done(status, color=None, ok=True)
+L863    clear()
+L913  class WidgetStdout(output_widget)  - File-like stdout replacement that writes directly to an ipywidgets widget.
+L943    write(s)
+L951    flush()
+L954    isatty()
+L959  class FileBrowser(start=None, patterns=('*',), on_pick=None, home=None, home_label='Home', skip_dirs=SKIP_DIRS, show_hidden=False, rows=10, …)  - Pick a file by browsing folders, in plain ipywidgets (no extra package).
+L1028   browse_to(folder)  - Show `folder`'s subfolders and matching files (ValueError if it isn't a folder or can't be read).
+L1054   clear_selection()  - Forget the picked file and unselect the list (the folder stays).
 ```
 
 ## utils/standalone/win_automation_utils.py  [needs: cv2, mss, numpy, pyautogui, pycaw, pygetwindow, pynput, win32gui]

@@ -736,6 +736,180 @@ def build_lib_demo_widget(instance, lib_demo_params: list, extra_tabs: list = No
     return w_main
 
 
+import datetime as _dt
+import html as _html
+import threading as _threading
+import time as _time
+
+# .lp-host is the HTML widget's own element (kept between redraws); its .widget-html-content child is kept too,
+# only its inner HTML is replaced. overflow-anchor: with autoscroll off, the browser may anchor the scroll position
+# to the kept child, never to the replaced lines. margin-bottom:auto keeps a short log at the top of the
+# fixed-height box (column-reverse would put it at the bottom); it is 0 once the log overflows.
+_LOG_CSS = '''<style>
+.jupyter-widgets.widget-html.lp-host{display:flex!important;flex-direction:column-reverse!important;
+    border:1px solid #ddd;padding:2px 6px;font-family:monospace;font-size:85%;line-height:1.35;white-space:normal}
+.lp-host>.widget-html-content{flex:none!important;height:auto!important;line-height:inherit!important;
+    overflow-anchor:none;margin-bottom:auto}
+.lp-host.lp-off>.widget-html-content{overflow-anchor:auto}
+.lp-host>.widget-html-content>*{overflow-anchor:none}
+.lp-box{overflow:auto;display:flex;flex-direction:column-reverse}
+.lp-host pre{margin:0;white-space:pre-wrap;font-family:inherit}
+.lp-hdr{font-weight:bold;margin-top:4px}
+.lp-raw{color:#666}
+.lp-t{color:#888}
+.lp-status{font-family:monospace;font-size:85%;color:#1565c0;white-space:pre;min-height:1.2em}
+</style>'''
+
+
+class LogPanel:
+    """Terminal-like log for an ipywidgets UI: one scroll box, new lines appended at the bottom.
+
+        log = LogPanel()                   # or LogPanel(widgets) to share a Widgets instance; put log.widget in the UI
+        log.section('Update 2 packages')   # a header line for an action
+        log.step('[1/2] Foo 1.0 -> 1.1')   # a sub-task line (e.g. one item of a batch)
+        log.line('Downloading ...')        # raw command output, indented
+        log.progress('40.1 MB / 86.5 MB')  # the one line below the box that is overwritten in place
+        log.step_done('✔ updated')         # the sub-task's result line (ok=False: red)
+        log.log('3 results', color)        # a timestamped message line
+        log.end()                          # the action is finished (clears the progress line)
+
+    Thread-safe (actions usually run on a worker thread). The box is redrawn at most every `min_interval` s,
+    with a trailing redraw so the last line always shows; the newest `max_lines` lines are kept. The box is a
+    fixed `height_lines` lines tall, empty or not (can be changed later; applies from the next redraw).
+
+    Python can't set a scroll position, so both modes rely on CSS:
+    Autoscroll on (checkbox, default): the lines go into an inner scroll box that is a new element on every
+    redraw, and CSS column-reverse starts it at its bottom - so the newest line always shows (ticking it on
+    jumps there). Off: the lines go straight into the HTML widget's own element, which stays in place between
+    redraws, so the browser keeps its scroll position: at the very bottom new lines keep showing; scrolled up,
+    the view stays put (browser scroll anchoring, see _LOG_CSS) while lines are added below. Unticking does
+    not move the view.
+    """
+    GRAY, GREEN, RED, BLUE = '#888', '#2e7d32', '#c0392b', '#1565c0'
+
+    def __init__(self, w: 'Widgets' = None, min_interval: float = 0.15, max_lines: int = 3000,
+                 height_lines: int = 15):
+        if w is None:
+            w = Widgets()
+            w.show_widget_on_create = False
+        self.min_interval, self.max_lines, self.height_lines = min_interval, max_lines, height_lines
+        self._lock = _threading.RLock()
+        self._lines = []                 # rendered HTML lines
+        self._progress = ''
+        self._step = ''
+        self._last_draw, self._timer = 0.0, None
+        self._off = None                 # autoscroll state the box's 'lp-off' class was last set for
+        self.box = w.HTML()
+        self.box.add_class('lp-host')
+        self.box.layout.overflow = 'auto'
+        self.status = w.HTML()           # progress line
+        self.autoscroll_cb = w.Checkbox(desc='Autoscroll', value=True, width='110px',
+                                        cb=lambda ch: self._redraw_now())
+        self.clear_btn = w.Button(desc='Clear log', icon='eraser', width='100px', cb=lambda _: self.clear())
+        self.widget = w.VBox([w.HTML(_LOG_CSS), w.HBox([self.clear_btn, self.autoscroll_cb]), self.box, self.status])
+        # same margin and border as an ipywidgets Tab's content, so the two line up when stacked (a Box has no margin)
+        self.widget.layout.margin = 'var(--jp-widgets-margin, 2px)'
+        self.widget.layout.border = 'var(--jp-border-width, 1px) solid var(--jp-border-color1, #bdbdbd)'
+        self.widget.layout.padding = '4px'
+        self._draw()
+
+    # ── content ───────────────────────────────────────────────────────────────
+    def _add(self, line_html: str):
+        with self._lock:
+            self._lines.append(line_html)
+            extra = len(self._lines) - self.max_lines
+            if extra > 0:
+                del self._lines[:extra]
+            self._schedule()
+
+    @staticmethod
+    def _msg(msg: str, color: str = None, cls: str = '') -> str:
+        style = f' style="color:{color}"' if color else ''
+        return (f'<div class="{cls}"><span class="lp-t">{_dt.datetime.now():%H:%M:%S}</span> '
+                f'<span{style}>{_html.escape(msg)}</span></div>')
+
+    def section(self, title: str):
+        """A header line for an action."""
+        self._step = ''
+        self._add(self._msg(f'── {title}', cls='lp-hdr'))
+
+    def end(self):
+        """The action is finished: clears the progress line."""
+        with self._lock:
+            self._step, self._progress = '', ''
+            self._redraw_now()
+
+    def log(self, msg: str, color: str = None):
+        self._add(self._msg(msg, color))
+
+    def step(self, title: str):
+        self._step = title
+        self._progress = ''
+        self._add(self._msg(f'{title} ...', self.BLUE))
+
+    def line(self, text: str):
+        """Raw command output, indented."""
+        self._add(f'<div class="lp-raw">{_html.escape("    " + text.rstrip()) or "&nbsp;"}</div>')
+
+    def progress(self, text: str):
+        with self._lock:
+            self._progress = text
+            self._schedule()
+
+    def step_done(self, status: str, color: str = None, ok: bool = True):
+        title, self._step, self._progress = self._step, '', ''
+        self._add(self._msg(f'{title}  {status}', color or (self.GREEN if ok else self.RED)))
+
+    def clear(self):
+        with self._lock:
+            self._lines = []
+            self._redraw_now()
+
+    # ── drawing ───────────────────────────────────────────────────────────────
+    def _schedule(self):
+        """Redraw now, or once min_interval after the last redraw."""
+        wait = self._last_draw + self.min_interval - _time.monotonic()
+        if wait <= 0:
+            self._draw()
+        elif not self._timer:
+            self._timer = _threading.Timer(wait, self._timed_draw)
+            self._timer.daemon = True
+            self._timer.start()
+
+    def _timed_draw(self):
+        with self._lock:
+            self._timer = None
+            self._draw()
+
+    def _redraw_now(self):
+        with self._lock:
+            self._draw()
+
+    def _draw(self):
+        self._last_draw = _time.monotonic()
+        follow = self.autoscroll_cb.value
+        if self._off != (not follow):
+            (self.box.remove_class if follow else self.box.add_class)('lp-off')
+            self._off = not follow
+        # per box, not in _LOG_CSS: that style block is shared by every LogPanel on the page
+        # (1.35em = .lp-host line-height; 6px = its padding + border, ipywidgets uses border-box)
+        lines_h = f'{self.height_lines} * 1.35em'
+        if self.box.layout.height != f'calc({lines_h} + 6px)':
+            self.box.layout.height = f'calc({lines_h} + 6px)'
+        text = f'<pre>{"".join(self._lines)}</pre>'
+        if not self._lines:
+            value = ''
+        elif follow:
+            value = f'<div class="lp-box" style="max-height:calc({lines_h})"><div>{text}</div></div>'
+        else:
+            value = f'<div>{text}</div>'
+        if value != self.box.value:
+            self.box.value = value
+        status = f'<div class="lp-status">{_html.escape(self._progress)}</div>'
+        if status != self.status.value:
+            self.status.value = status
+
+
 class WidgetStdout:
     """File-like stdout replacement that writes directly to an ipywidgets widget.
 

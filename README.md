@@ -110,7 +110,7 @@ from utils.standalone.sql_utils import SQL
 from utils.standalone.scrcpy_utils import find_scrcpy, resolve_adb, launch_scrcpy, ScrcpyCapture  # Windows only
 from utils.standalone.sqlite_utils import SQLite
 from utils.standalone.ui_utils import UIUtils
-from utils.standalone.widget_utils import Widgets, MultiSelectMoveButtons, TabbedTextareaPanel, WidgetStdout, FileBrowser, build_lib_demo_widget  # Jupyter only
+from utils.standalone.widget_utils import Widgets, MultiSelectMoveButtons, TabbedTextareaPanel, WidgetStdout, FileBrowser, LogPanel, build_lib_demo_widget  # Jupyter only; LogPanel: terminal-like log with autoscroll for tool UIs
 from utils.standalone.win_automation_utils import WindowManager, InputSimulator, WindowPos, WindowSize, MousePos, WindowInfo  # Windows only
 from utils.standalone import win_service_utils as ws                     # Windows only: ws.install(...), ws.start(...), ws.ServiceBase
 from utils.standalone import elevate_utils                               # Windows only: elevate_utils.call(module, requests, description)
