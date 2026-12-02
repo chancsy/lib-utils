@@ -13,7 +13,6 @@
 # Run this notebook, or from code: `from utils.tools.env_path_editor.env_path_editor import show_gui; display(show_gui())`
 
 # %%
-import datetime
 import html
 import os
 import threading
@@ -80,7 +79,8 @@ class EnvPathEditorGUI:
         self.discard_btn = w.Button(desc='Discard / Reload', icon='refresh', cb=lambda _: self._run(self.reload), width='140px',
                                     tooltip='Throw away unsaved edits and re-read both PATHs from the registry')
         self.pending = w.HTML()
-        self.log_out = w.Output(layout={'border': '1px solid #eee', 'max_height': '220px', 'overflow': 'auto'})
+        from utils.standalone.widget_utils import LogPanel
+        self.logp = LogPanel(w)
 
         self.edit_controls = [self.up_btn, self.down_btn, self.remove_btn, self.dedupe_btn,
                               self.new_text, self.add_btn, self.add_top_btn, self.replace_btn]
@@ -93,16 +93,12 @@ class EnvPathEditorGUI:
             w.HBox([self.new_text, self.add_btn, self.add_top_btn, self.replace_btn]),
             w.HBox([self.save_btn, self.discard_btn, self.backup_cb, self.backup_info, self.open_backup_btn]),
             self.pending,
-            self.log_out,
+            self.logp.widget,
         ])
 
     # ── helpers ───────────────────────────────────────────────────────────────
     def log(self, msg: str, color: str | None = None):
-        line = f'{datetime.datetime.now():%H:%M:%S}  {msg}'
-        if color:
-            self.log_out.append_display_data(_HTMLobj(f'<pre style="margin:0;color:{color}">{html.escape(line)}</pre>'))
-        else:
-            self.log_out.append_stdout(line + '\n')
+        self.logp.log(msg, color)
 
     def _run(self, fn, *args):
         try:
@@ -369,11 +365,6 @@ class EnvPathEditorGUI:
         if not os.path.isdir(BACKUP_DIR):
             raise ValueError(f'No backups yet ({BACKUP_DIR} does not exist).')
         os.startfile(BACKUP_DIR)
-
-
-def _HTMLobj(s):
-    from IPython.display import HTML
-    return HTML(s)
 
 
 def show_gui(user_scope: Scope = USER, system_scope: Scope = SYSTEM):

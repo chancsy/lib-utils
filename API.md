@@ -690,8 +690,8 @@ L236  restore_backup(path, scopes=(USER,), notify=True) -> list[str]  - Write th
 ## utils/tools/env_path_editor/env_path_editor.py  [needs: IPython]
 Env Path Editor View, check and edit the Windows **User** and **System** PATH (read straight from the registry, entries kept exactly as written).
 ```
-L31   class EnvPathEditorGUI(user_scope=USER, system_scope=SYSTEM)
-L379  show_gui(user_scope=USER, system_scope=SYSTEM)  - Build the Env Path Editor UI and return its top-level widget (for embedding, e.g. tools_launcher).
+L30   class EnvPathEditorGUI(user_scope=USER, system_scope=SYSTEM)
+L370  show_gui(user_scope=USER, system_scope=SYSTEM)  - Build the Env Path Editor UI and return its top-level widget (for embedding, e.g. tools_launcher).
 ```
 
 ## utils/tools/idle_keepalive.py  [stdlib]
@@ -804,8 +804,8 @@ L87   folder_missing(cfg, spec) -> bool  - True if the app is recorded as instal
 ## utils/tools/portable_apps_manager/portable_apps_manager.py  [needs: IPython]
 Portable Apps Manager Deploy, track, update and remove portable Windows apps published as GitHub releases or at a fixed download URL.
 ```
-L57   class PortableAppsGUI(root=DEFAULT_ROOT)
-L855  show_gui(root=DEFAULT_ROOT)  - Build the updater UI and return its top-level widget (for embedding, e.g. tools_launcher).
+L56   class PortableAppsGUI(root=DEFAULT_ROOT)
+L846  show_gui(root=DEFAULT_ROOT)  - Build the updater UI and return its top-level widget (for embedding, e.g. tools_launcher).
 ```
 
 ## utils/tools/region_setup.py  [needs: PIL, cv2, numpy]
@@ -856,5 +856,5 @@ L533  register_task(name, command, arguments='', working_dir='', triggers=(), *,
 Task Scheduler List, add, enable / disable, run, stop and remove Windows scheduled tasks - e.g. start a monitor at boot, or resume a test script after a restart.
 ```
 L49   class TaskSchedulerGUI(folder=ROOT)
-L438  show_gui(folder=ROOT)  - Build the Task Scheduler UI and return its top-level widget (for embedding, e.g. tools_launcher).
+L430  show_gui(folder=ROOT)  - Build the Task Scheduler UI and return its top-level widget (for embedding, e.g. tools_launcher).
 ```

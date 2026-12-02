@@ -11,7 +11,6 @@
 # Run this notebook, or from code: `from utils.tools.portable_apps_manager.portable_apps_manager import show_gui; display(show_gui())`
 
 # %%
-import datetime
 import html
 import os
 import re
@@ -177,7 +176,8 @@ class PortableAppsGUI:
 
         self.progress = w.IntProgress(value=0, min=0, max=1, width='400px')
         self.progress_lbl = w.Label()
-        self.log_out = w.Output(layout={'border': '1px solid #eee', 'max_height': '260px', 'overflow': 'auto'})
+        from utils.standalone.widget_utils import LogPanel
+        self.logp = LogPanel(w)
 
         self.controls = [self.root_text, self.load_btn, self.check_btn, self.upd_sel_btn, self.upd_all_btn,
                          self.force_cb, self.policy_dd, self.add_btn, self.edit_btn, self.untrack_btn, self.delete_btn,
@@ -192,16 +192,12 @@ class PortableAppsGUI:
             w.HBox([self.edit_btn, self.untrack_btn, self.delete_btn, self.catalog_btn]),
             self.form, self.decision, self.confirm, self.untrack_box,
             w.HBox([self.progress, self.progress_lbl]),
-            self.log_out,
+            self.logp.widget,
         ])
 
     # ── helpers ───────────────────────────────────────────────────────────────
     def log(self, msg: str, color: str | None = None):
-        line = f'{datetime.datetime.now():%H:%M:%S}  {msg}'
-        if color:
-            self.log_out.append_display_data(_HTMLobj(f'<pre style="margin:0;color:{color}">{html.escape(line)}</pre>'))
-        else:
-            self.log_out.append_stdout(line + '\n')
+        self.logp.log(msg, color)
 
     @staticmethod
     def _hide(box):
@@ -845,11 +841,6 @@ class PortableAppsGUI:
         if gone:
             self._path_update(', '.join(n for n, _ in gone), remove=[f for _, f in gone])
         self.refresh_table()
-
-
-def _HTMLobj(s):
-    from IPython.display import HTML
-    return HTML(s)
 
 
 def show_gui(root: str = DEFAULT_ROOT):

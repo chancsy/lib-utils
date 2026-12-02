@@ -119,7 +119,8 @@ class TaskSchedulerGUI:
                                 cb=lambda _: self._run(self.add))
         self.clear_btn = w.Button(desc='Clear form', icon='eraser', width='110px', cb=lambda _: self._run(self.clear_form))
         self.form_note = w.HTML()
-        self.log_out = w.Output(layout={'border': '1px solid #eee', 'max_height': '260px', 'overflow': 'auto'})
+        from utils.standalone.widget_utils import LogPanel
+        self.logp = LogPanel(w)
 
         css = w.HTML('<style>.tsg-mono, .tsg-mono * { font-family: monospace; font-size: 90%; }</style>')
         self.ui = w.VBox([
@@ -137,18 +138,14 @@ class TaskSchedulerGUI:
             self.desc_text,
             w.HBox([self.add_btn, self.clear_btn]),
             self.form_note,
-            self.log_out,
+            self.logp.widget,
         ])
         self._form_changed()
 
     # ── helpers ───────────────────────────────────────────────────────────────
     def log(self, msg: str, color: str | None = None, pre: bool = False):
-        line = f'{datetime.datetime.now():%H:%M:%S}  {msg}'
-        if color or pre:
-            style = f'margin:0;white-space:pre-wrap;color:{color or "inherit"}'
-            self.log_out.append_display_data(_HTMLobj(f'<pre style="{style}">{html.escape(line)}</pre>'))
-        else:
-            self.log_out.append_stdout(line + '\n')
+        """pre: kept for callers; the log box keeps line breaks and spacing for every message."""
+        self.logp.log(msg, color)
 
     def _run(self, fn, *args):
         try:
@@ -428,11 +425,6 @@ class TaskSchedulerGUI:
         if t.logon == 'password':
             notes.append('Add / update asks for the password again')
         self.log(f'{n}: loaded into the form' + (f' - {"; ".join(notes)}.' if notes else '.'), _ORANGE if notes else None)
-
-
-def _HTMLobj(s):
-    from IPython.display import HTML
-    return HTML(s)
 
 
 def show_gui(folder: str = ROOT):

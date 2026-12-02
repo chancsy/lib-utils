@@ -48,6 +48,7 @@ All notable changes to this project will be documented here.
 - `README.md` — package layout, install instructions, usage examples
 
 ### Changed
+- `tools/env_path_editor`, `tools/task_scheduler`, `tools/portable_apps_manager` — the log is now a `widget_utils.LogPanel` (newest line in view, Autoscroll, Clear log) instead of an `Output` widget, which scrolled back to the top as messages arrived
 - One-line `#` comments above 148 public functions / classes whose name doesn't tell their behaviour: return values on failure (`None` vs `[]` vs a status string), side effects (`write_file()` appends unless `overwrite=True`, `UtilityFunctions()` replaces `sys.exit` in Jupyter, `SQLite.query()` doesn't commit), formats and units (timestamp styles, relative error as a fraction), and gotchas (`module_exists()` takes the pip distribution name, `send_webhook()` skips TLS verification). Self-explanatory helpers (`set_bit`, `get_hostname`, ...) and widget callbacks are left without one. API.md picks them up as summaries
 - `tools/task_scheduler` — the elevated helper moved to the shared `standalone/elevate_utils`; `_elevated.py` now only lists the calls it may make (`OPS`, `run_op`). Same API and behaviour; the password dialog and `is_admin()` / `current_user()` come from `elevate_utils`
 - `requires-python` raised to `>=3.11` (`tools/launcher.py` reads `tool.toml` with the standard-library `tomllib`)
