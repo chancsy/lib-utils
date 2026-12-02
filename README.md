@@ -79,9 +79,11 @@ utils/
     │   ├── portable_apps_manager.py  # py:percent UI; registry is <root>/portable_apps.ini, install manifests in <root>/portable_apps.manifests/
     │   └── apps_catalog.ini          # shared recipes: how each app is best tracked (Add → From catalog)
     ├── region_setup.py         [requires: opencv-python, numpy, tkinter] — ADB screen region selector
-    └── task_scheduler/         [requires: pywin32; UI: ipywidgets] (Windows) — add/list/enable/disable/run/stop/remove scheduled tasks
-        ├── task_scheduler.py         # py:percent UI; API in __init__.py (e.g. add_python_script)
-        └── _elevated.py              # the calls the elevated helper (standalone/elevate_utils) may make: a UAC prompt only for changes that need administrator rights
+    ├── task_scheduler/         [requires: pywin32; UI: ipywidgets] (Windows) — add/list/enable/disable/run/stop/remove scheduled tasks
+    │   ├── task_scheduler.py         # py:percent UI; API in __init__.py (e.g. add_python_script)
+    │   └── _elevated.py              # the calls the elevated helper (standalone/elevate_utils) may make: a UAC prompt only for changes that need administrator rights
+    └── winget_manager/         [requires: winget (App Installer); UI: ipywidgets] (Windows) — search/install/update/uninstall winget packages; installed list with date and size from the registry; downloader → WinINet and revert
+        └── winget_manager.py         # py:percent UI; API in __init__.py (list_installed, search, install, upgrade, uninstall, set_downloader, revert_settings)
 ```
 
 ## Usage
@@ -126,6 +128,8 @@ from utils.tools.portable_apps_manager.portable_apps_manager import show_gui    
 from utils.tools.portable_apps_manager import AppsConfig, check, prepare, finish  # same steps, no UI
 from utils.tools.task_scheduler.task_scheduler import show_gui                  # Jupyter: display(show_gui())
 from utils.tools.task_scheduler import add_python_script, at_startup, list_tasks, enable_task, disable_task, delete_task  # no UI
+from utils.tools.winget_manager.winget_manager import show_gui                  # Jupyter: display(show_gui())
+from utils.tools.winget_manager import list_installed, search, install, upgrade, uninstall, set_downloader, revert_settings  # no UI
 ```
 
 ## Optional dependency check

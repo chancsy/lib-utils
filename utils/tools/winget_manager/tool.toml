@@ -1,0 +1,3 @@
+name        = "Winget Manager"
+entry       = "utils.tools.winget_manager.winget_manager:show_gui"
+description = "Search, install, update and uninstall packages with winget; switch its downloader to WinINet"
