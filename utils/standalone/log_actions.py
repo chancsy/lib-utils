@@ -130,6 +130,14 @@ class _StdoutInterceptor:
         if self._file_handle and not self._file_handle.closed:
             self._file_handle.flush()
 
+    def __getattr__(self, name):
+        """Anything not defined here comes from the original stream (e.g. ``set_parent``, ``isatty``,
+        ``encoding``). Jupyter (ipykernel) calls ``sys.stdout.set_parent()`` before each cell to route
+        output to it; without this, all output after ``print_logging_start()`` stays in that one cell."""
+        if name == 'stream':                # not set yet (e.g. during copy / unpickling): avoid recursion
+            raise AttributeError(name)
+        return getattr(self.stream, name)
+
 
 # ---------------------------------------------------------------------------
 # PrintLogger — class-based session logging manager

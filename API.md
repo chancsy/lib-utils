@@ -432,12 +432,12 @@ Generic session-wide print() logging to disk.
 L33   new_log(outputdir_path='.', prefix='', seconds=True)  - Generate a timestamped log file path, creating the directory if needed.
 L52   latest_log(outputdir_path, prefix='')  - The newest date-named log in a folder, as ``new_log(seconds=False)`` names them.
 L72   add_lines(filepath, text)  - Append a line of text to a file.
-L138  class PrintLogger()  - Manages a logging session that captures ``print()`` output to a timestamped log file on disk via stdout…
-L164    start(logfile_directory_path, add_datetimestamp=True, hide_stdout=False, resume=False)  - Begin a logging session.
-L203    stop()  - End the current logging session and restore normal stdout.
-L231  print_logging_start(logfile_directory_path, add_datetimestamp=True, hide_stdout=False, resume=False)  - Begin a logging session that captures ``print()`` output to disk.
-L251  print_logging_end()  - End the current logging session and restore normal stdout.
-L263  log_demo()  - Demonstrate print logging: start a session, print some lines, then verify the log file.
+L146  class PrintLogger()  - Manages a logging session that captures ``print()`` output to a timestamped log file on disk via stdout…
+L172    start(logfile_directory_path, add_datetimestamp=True, hide_stdout=False, resume=False)  - Begin a logging session.
+L211    stop()  - End the current logging session and restore normal stdout.
+L239  print_logging_start(logfile_directory_path, add_datetimestamp=True, hide_stdout=False, resume=False)  - Begin a logging session that captures ``print()`` output to disk.
+L259  print_logging_end()  - End the current logging session and restore normal stdout.
+L271  log_demo()  - Demonstrate print logging: start a session, print some lines, then verify the log file.
 ```
 
 ## utils/standalone/math_utils.py  [needs: numpy, sympy]
