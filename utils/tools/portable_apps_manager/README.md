@@ -99,7 +99,7 @@ Add (deploy + track), Edit (asset pattern / `check_by` / `version_file` / `versi
 
 ## Status
 
-- Working, in the real root: adb, ffmpeg (`.7z`), Git (PortableGit `.7z.exe`, 9616 files), GitExtensions, node, Notepad++, PortMon, TeraTerm, all with manifests matching their folders.
+- Working, in the real root: adb, drawio, ffmpeg (`.7z`), Git (PortableGit `.7z.exe`, 9616 files), GitExtensions, node, Notepad++, PortMon, TeraTerm, all with manifests matching their folders.
 - Stale / modified panel checked in the notebook UI (PortMon): both lists, their select / clear buttons, *(modified since install)* label, remove + overwrite on Apply.
 - Not yet tested: a single-file `.exe` asset; a tar asset; a server that rejects HEAD (the ranged-GET fallback).
 
